@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Yoga Physician</title>
+<meta name="claude:search" content="A one-page clinic website for The Yoga Physician, combining medical care with yoga. Visitors pick a health concern, read how it works, compare three services, answer two questions to find one that suits them, follow a one-minute breathing guide and five illustrated chair yoga moves, switch between English and Hindi, tick off a first-visit checklist, and fill in a booking form. Deep teal, mint and marigold, with a rounded, glowing heartbeat line that turns into a yoga pose.">
+<meta name="description" content="Medical care and yoga in one plan, by Dr Juhi Gautam. Consultations, small groups and online classes, with chair-based options.">
+<meta property="og:title" content="The Yoga Physician"><meta property="og:description" content="Medical care and yoga, in one plan made for you.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600&family=Anek+Devanagari:wght@500;600&family=Mukta:wght@400;500;600&display=swap">
+<style>
+:root{--deep:#12343b;--mid:#2b5b60;--sage:#8fc1b8;--mint:#dae8e3;--pale:#f3f7f6;--gold:#f2b632;--rule:#b9cdc8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--deep);color-scheme:light;font:18px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Anek Latin",Mukta,sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,52px);letter-spacing:-.01em}
+h3{font-size:25px}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,104px) max(5vw,20px)}
+.in{max-width:1160px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:0;border-radius:8px;background:var(--gold);color:var(--deep);font:500 18px/1.2 Mukta,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffc94f}
+.btn.dark{background:var(--deep);color:#fff}.btn.dark:hover{background:var(--mid)}
+:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+.on-dark :focus-visible,.on-dark:focus-visible{outline-color:var(--gold)}
+label{display:block;font-weight:500;margin-bottom:6px}
+input,select{width:100%;height:54px;padding:0 14px;border:1.5px solid var(--mid);border-radius:6px;background:#fff;color:var(--deep);font:17px Mukta,sans-serif}
+.small{font-size:16px}
+html:lang(hi) :is(h1,h2,h3,b,legend,.orb div){font-family:"Anek Devanagari",Mukta,sans-serif;line-height:1.3;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:12px max(5vw,20px)}
+.top .in{display:flex;align-items:center;gap:20px}
+.brand{white-space:nowrap;font:500 clamp(19px,5vw,22px)/1.2 "Anek Latin",sans-serif;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;padding:10px 0}.links a:hover{text-decoration:underline;text-underline-offset:6px}
+.top .btn{min-height:44px;padding:8px 20px}
+.menu{display:none}
+#lang{min-height:44px;padding:6px 14px;border:1.5px solid var(--sage);border-radius:8px;background:none;color:#fff;font:500 17px/1.2 Mukta,sans-serif;cursor:pointer}#lang:hover{background:var(--mid)}
+#lang,.top .btn,.menu{flex:none;white-space:nowrap}
+@media(max-width:480px){.top .in{gap:10px}.top .brand{white-space:normal;line-height:1.1}.top .btn{padding:8px 14px}#lang{padding:6px 10px}}
+@media(max-width:1180px){
+ .links{display:none}.menu{display:block}
+ .menu summary{list-style:none;cursor:pointer;min-height:44px;padding:8px 4px}.menu summary::-webkit-details-marker{display:none}
+ .menu nav{position:absolute;left:0;right:0;top:100%;background:var(--deep);padding:4px max(5vw,20px) 20px;border-top:1px solid var(--mid)}
+ .menu nav a{display:block;padding:12px 0;text-decoration:none;border-bottom:1px solid var(--mid)}
+}
+.hero{background:var(--deep);color:#fff;overflow:clip;padding:clamp(44px,7vw,88px) max(5vw,20px) clamp(48px,6vw,84px)}
+.hero h1{font-size:clamp(52px,7.6vw,92px);line-height:1;letter-spacing:-.025em}
+.hero p{font-size:clamp(19px,2vw,23px);line-height:1.5;margin:22px 0 30px;max-width:30ch}
+.hero svg{display:block;width:100%;margin-top:64px;overflow:visible}
+.hero use{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.hero .ln{stroke-dasharray:1;animation:draw 2.4s ease-out}
+.hero .cast{transition:transform .25s ease-out;transform:translate(7px,9px)}
+.hero .head{animation:pop 2.6s}
+.hero .p{stroke-dasharray:.07 2;stroke-dashoffset:.08;animation:run 5s linear 2.4s infinite}
+.hero .beat{transform-origin:299px 77px;animation:beat 5s ease-out 2.4s infinite}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{0%,88%{opacity:0}}
+@keyframes run{80%,to{stroke-dashoffset:-1.02}}
+@keyframes beat{0%,64%{transform:scale(1)}69%{transform:scale(1.22)}80%,to{transform:scale(1)}}
+@media(max-width:480px){.hero .btn{width:100%}}
+@media(min-width:900px){
+ .hero .copy{max-width:520px;position:relative}
+ .hero svg{width:58%;margin:-112px 0 0 auto}
+}
+</style>
+<header class="top on-dark"><div class="in">
+ <a class="brand" href="#home">The Yoga Physician</a>
+ <nav class="links" aria-label="Main"><a href="#help">What we help with</a><a href="#how">How it works</a><a href="#services">Services</a><a href="#doctor">The doctor</a><a href="#chair">Chair yoga</a><a href="#read">Articles</a></nav>
+ <details class="menu" id="menu"><summary>Menu</summary><nav aria-label="Mobile"><a href="#help">What we help with</a><a href="#how">How it works</a><a href="#services">Services</a><a href="#doctor">The doctor</a><a href="#breathe">Breathe</a><a href="#chair">Chair yoga</a><a href="#read">Articles</a><a href="#faq">Good to know</a></nav></details>
+ <button type="button" id="lang" lang="hi">हिन्दी</button>
+ <a class="btn" href="#book">Book</a>
+</div></header>
+
+<main>
+<section class="hero on-dark" id="home"><div class="in">
+ <div class="copy">
+  <h1>Medicine that moves you</h1>
+  <p>Medical care and yoga, in one plan made for you by Dr Juhi Gautam.</p>
+  <a class="btn" href="#book">Book a consultation</a>
+ </div>
+ <svg viewBox="0 0 392 122" role="img" aria-label="A heartbeat line that rises into a downward-facing dog yoga pose">
+  <defs>
+   <path id="l" pathLength="1" d="M-1400 97H59L69 80L82 109L99 13L117 113L127 97H204L268 4L316 61L353 97H1800"/>
+   <path id="q" pathLength="1" d="M-340 97H59L69 80L82 109L99 13L117 113L127 97H204L268 4L316 61L353 97H460"/>
+   <radialGradient id="ball" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#eefaf7"/><stop offset=".45" stop-color="#8fc1b8"/><stop offset="1" stop-color="#4d857c"/></radialGradient>
+  </defs>
+  <g class="cast" id="cast"><use class="ln" href="#l" stroke="#0a242a" style="stroke-width:8"/><circle class="head" cx="299" cy="77" r="11.5" fill="#0a242a"/></g>
+  <use class="ln" href="#l" stroke="#4d857c" transform="translate(1.1 1.4)"/>
+  <use class="ln" href="#l" stroke="#8fc1b8" style="stroke-width:6.4"/>
+  <use class="ln" href="#l" stroke="#dff4ef" transform="translate(-.9 -1.3)" style="stroke-width:1.5"/>
+  <use class="p" href="#q" stroke="#f2b632" opacity=".22" style="stroke-width:18"/>
+  <use class="p" href="#q" stroke="#f2b632" style="stroke-width:7"/>
+  <use class="p" href="#q" stroke="#fff6dc" style="stroke-width:2.6"/>
+  <g class="head"><circle class="beat" cx="299" cy="77" r="11" fill="url(#ball)"/></g>
+ </svg>
+</div></section>
+
+<style>
+#help{background:var(--mint)}
+.picks{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 40px}
+.picks button{min-height:52px;padding:10px 22px;border:1.5px solid #9db9b2;border-radius:10px;background:none;color:var(--deep);font:500 18px Mukta,sans-serif;cursor:pointer}
+.picks button:hover{border-color:var(--deep)}
+.picks button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 64px;min-height:120px}
+.pair p{font-size:20px;margin-top:8px;max-width:40ch}
+#help .small{margin-top:32px}
+</style>
+<section class="band" id="help"><div class="in">
+ <h2>What would you like help with?</h2>
+ <div class="picks" id="picks" role="group" aria-label="Health concern">
+  <button type="button" aria-pressed="true">Blood pressure</button><button type="button" aria-pressed="false">Type 2 diabetes</button><button type="button" aria-pressed="false">Stress and sleep</button><button type="button" aria-pressed="false">Back pain</button>
+ </div>
+ <div class="pair" aria-live="polite">
+  <div><h3>The medicine</h3><p id="med">We review your home readings, medicines and any tests that are due.</p></div>
+  <div><h3>The movement</h3><p id="mov">You learn gentle postures and slow, comfortable breathing.</p></div>
+ </div>
+ <p class="small">Examples only. Yoga is used alongside your usual treatment.</p>
+</div></section>
+
+<style>
+.steps{list-style:none;counter-reset:s;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px}
+.steps li{border-top:1.5px solid var(--rule);padding:22px 0 26px;counter-increment:s}
+.steps h3::before{content:counter(s) ". "}
+.steps p{margin-top:6px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how"><div class="in">
+ <h2>How it works</h2>
+ <ol class="steps">
+  <li><h3>Tell us your story</h3><p>Fill in a secure form about your health, medicines and daily life.</p></li>
+  <li><h3>Meet the doctor</h3><p>Talk it through for 45 to 60 minutes, by video or in person.</p></li>
+  <li><h3>Get one clear plan</h3><p>Receive your medical advice and yoga practice in writing.</p></li>
+  <li><h3>Adjust as you go</h3><p>Review what is working and change what isn't.</p></li>
+ </ol>
+</div></section>
+
+<style>
+#services{background:var(--pale)}
+.svc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 160px;gap:10px 40px;align-items:center;border-top:1.5px solid var(--rule);padding:30px 0}
+.svc:first-of-type{margin-top:40px}
+.svc h3{font-size:30px}
+.svc .fee{font-weight:600;margin-top:4px}
+@media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}.svc .btn{justify-self:start;margin-top:8px}}
+</style>
+<section class="band" id="services"><div class="in">
+ <h2>Choose your way in</h2>
+ <article class="svc"><h3>Integrative consultation</h3><div><p>One-to-one medical review with a personal yoga and lifestyle plan.</p><p class="fee">Fee to be added</p></div><a class="btn dark" href="#book" data-s="Integrative consultation">Book this</a></article>
+ <article class="svc"><h3>The Yoga Prescription</h3><div><p>An eight-week small group for one health concern, with weekly yoga and medical check-ins.</p><p class="fee">Fee and start date to be added</p></div><a class="btn dark" href="#book" data-s="The Yoga Prescription">Join a group</a></article>
+ <article class="svc"><h3>The Breathing Room</h3><div><p>Live online classes and a video library, with chair-based options.</p><p class="fee">Monthly fee to be added</p></div><a class="btn dark" href="#book" data-s="The Breathing Room">Join online</a></article>
+ <style>
+ .find{background:var(--mint);border-radius:10px;padding:clamp(24px,4vw,44px);margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
+ .find>h3,.find .out{grid-column:1/-1}.find>h3{font-size:30px}
+ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+ .opt{display:flex;gap:12px;align-items:center;min-height:46px;margin:0;font-weight:400;cursor:pointer}
+ .opt input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--deep)}
+ .out{border-top:1.5px solid #9db9b2;padding-top:22px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+ .out b{font:500 25px/1.2 "Anek Latin",sans-serif}
+ @media(max-width:760px){.find{grid-template-columns:minmax(0,1fr)}}
+ </style>
+ <div class="find" id="find"><h3>Not sure which one suits you?</h3>
+  <fieldset><legend>How would you like to start?</legend>
+   <label class="opt"><input type="radio" name="how" id="f-one" value="0" checked>One-to-one, about my own health</label>
+   <label class="opt"><input type="radio" name="how" id="f-group" value="1">In a small group with a shared concern</label>
+   <label class="opt"><input type="radio" name="how" id="f-home" value="2">Practising online from home</label></fieldset>
+  <fieldset><legend>Do you have a new or worsening symptom that no doctor has checked?</legend>
+   <label class="opt"><input type="radio" name="sym" id="f-no" value="0" checked>No</label>
+   <label class="opt"><input type="radio" name="sym" id="f-yes" value="1">Yes, or I'm not sure</label></fieldset>
+  <div class="out"><p aria-live="polite"><b id="f-name">Integrative consultation</b><br><span id="f-why">You'll have time to go through your health and leave with a plan of your own.</span></p><a class="btn dark" id="f-go" href="#book" data-s="Integrative consultation">Choose this</a></div>
+ </div>
+</div></section>
+
+<style>
+#doctor{background:var(--deep);color:#fff}
+#doctor .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:center}
+.video{margin:0;aspect-ratio:16/10;background:var(--mid);display:grid;place-content:center;justify-items:center;gap:12px;text-align:center}
+.video svg{width:52px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.creds{list-style:none;margin:24px 0 0;padding:0}
+.creds li{border-top:1px solid #47737a;padding:12px 0}
+@media(max-width:820px){#doctor .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band on-dark" id="doctor"><div class="in">
+ <figure class="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><figcaption>Welcome video, 60 seconds<br><span class="small">Video to be added</span></figcaption></figure>
+ <div><h2>Meet Dr Juhi Gautam</h2>
+  <ul class="creds"><li>MBBS, MRCP, MRCGP</li><li>Registered in the UK and India</li><li>Yoga training: certificate and school to be added</li><li>Medical registration: numbers to be added</li></ul></div>
+</div></section>
+
+<style>
+#breathe{background:var(--sage)}
+#breathe .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;align-items:center}
+#breathe p{font-size:20px;margin:16px 0 26px;max-width:38ch}#breathe .small{font-size:16px;margin:22px 0 0}
+.orb{position:relative;width:min(100%,360px);aspect-ratio:1;margin:auto;display:grid;place-items:center;text-align:center;border:2px solid var(--deep);border-radius:50%}
+.orb i{position:absolute;inset:0;border-radius:50%;background:var(--deep);transform:scale(.5);transition:transform 1s ease-in-out}
+.orb div{position:relative;color:#fff;font:500 25px/1.15 "Anek Latin",sans-serif}
+.orb strong{display:block;font-size:46px;font-weight:500;min-height:1.15em}
+@media(max-width:760px){#breathe .in{grid-template-columns:minmax(0,1fr)}.orb{width:min(100%,300px)}}
+</style>
+<section class="band" id="breathe"><div class="in">
+ <div><h2>Take one minute now</h2><p>Breathe in for four seconds and out for six. Follow the circle for six slow breaths.</p>
+  <button class="btn dark" type="button" id="br-go">Start breathing</button>
+  <p class="small">Sit comfortably and don't force it. If you feel dizzy or short of breath, stop and breathe normally.</p></div>
+ <div class="orb"><i id="br-orb"></i><div><span id="br-word" aria-live="polite">Ready</span><strong id="br-num"></strong></div></div>
+</div></section>
+
+<style>
+#chair{background:var(--mint)}
+#chair .lead{font-size:20px;margin-top:14px}
+.poses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.poses>*{background:#fff;border-radius:10px;padding:24px}
+.poses svg{display:block;width:100%;max-width:250px;margin:0 auto 14px}
+.poses p{margin-top:6px}.poses .small{color:var(--mid);font-weight:500;margin-top:10px}
+.poses .safe{background:var(--deep);color:#fff}.safe ul{margin:14px 0 0;padding-left:20px}.safe li{margin-bottom:10px}
+@media(max-width:960px){.poses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.poses{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="chair"><div class="in">
+ <h2>Five gentle moves in a chair</h2>
+ <p class="lead">Move slowly with your breath and repeat each one three to five times.</p>
+ <div class="poses">
+  <div class="safe"><h3>Before you start</h3><ul><li>Use a sturdy chair without wheels, on a floor that isn't slippery.</li><li>Ask a doctor first if you've had recent surgery, a fracture or a fall, or if you have osteoporosis.</li><li>Stop if you feel pain or dizziness.</li><li>Get urgent medical help for chest pain or severe breathlessness.</li></ul></div>
+  <article><svg viewBox="20 0 210 222" aria-hidden="true"></svg><h3>Sit tall</h3><p>Place both feet flat. Lengthen your back and let your shoulders relax.</p><p class="small">Rest against the chair if you need support.</p></article>
+  <article><svg viewBox="20 0 210 222" aria-hidden="true"></svg><h3>Round and lift</h3><p>Hands on your knees. Breathe out and gently round your back, then breathe in and lift your chest.</p><p class="small">Keep it small, and don't drop your head back.</p></article>
+  <article><svg viewBox="20 0 210 222" aria-hidden="true"></svg><h3>Reach up</h3><p>Breathe in and raise your arms in front of you, then up. Breathe out and lower them.</p><p class="small">Lift only as high as your shoulders allow.</p></article>
+  <article><svg viewBox="20 0 210 222" aria-hidden="true"></svg><h3>Side stretch</h3><p>Hold the seat with one hand. Reach the other arm up and over, then change sides.</p><p class="small">Keep both hips on the chair.</p></article>
+  <article><svg viewBox="20 0 210 222" aria-hidden="true"></svg><h3>Straighten one leg</h3><p>Lift one foot until the leg is nearly straight. Lower it slowly, then change legs.</p><p class="small">Hold the seat for balance, and don't lock your knee.</p></article>
+ </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 72px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.qa{border-bottom:1.5px solid var(--rule)}
+.qa summary{cursor:pointer;font-weight:500;font-size:20px;padding:18px 0}
+.qa summary::marker{color:var(--mid)}
+.qa p{padding:0 0 22px}
+.list{border-top:1.5px solid var(--rule);margin-top:32px}
+.news{background:var(--mint);padding:clamp(24px,4vw,40px);border-radius:10px}
+.news h3{font-size:30px}.news p{margin:8px 0 22px}.news .btn{margin-top:16px}
+.msg{font-weight:500;margin-top:14px!important}.msg:empty{display:none}
+#faq{background:var(--pale)}
+</style>
+<section class="band" id="read"><div class="in two">
+ <div><h2>Read, watch, breathe</h2><div class="list">
+  <details class="qa" open><summary>Can yoga help with blood pressure?</summary><p>Article: what studies show, what they don't, and why your tablets still matter.</p></details>
+  <details class="qa"><summary>Five minutes at your desk</summary><p>Video: a short seated practice for your neck, shoulders and breath.</p></details>
+  <details class="qa"><summary>Which poses need extra care?</summary><p>Guide: movements to check with a doctor first, and gentler options to ask about.</p></details>
+  <details class="qa"><summary>A calmer hour before bed</summary><p>Audio: a slow wind-down to follow with the lights low.</p></details>
+ </div></div>
+ <form class="news" id="newsform"><h3>Moved by Medicine</h3><p>One useful health idea and one short practice, every fortnight.</p>
+  <label for="news-email">Email for the newsletter</label><input id="news-email" type="email" autocomplete="email" required>
+  <button class="btn dark">Join the newsletter</button><p class="msg" role="status"></p></form>
+</div></section>
+
+<section class="band" id="faq"><div class="in">
+ <h2>Good to know</h2><div class="list">
+  <details class="qa"><summary>Will I need to stop my medicines?</summary><p>No. Yoga is used alongside your usual treatment. Please don't stop or change a medicine without speaking to your doctor.</p></details>
+  <details class="qa"><summary>Do I need to be flexible?</summary><p>No. The practice is fitted to your body, and there are chair-based options.</p></details>
+  <details class="qa"><summary>Can everything be handled online?</summary><p>Not always. Many conversations work well by video, but some problems need an examination or tests in person. We'll tell you if yours does.</p></details>
+ </div></div></section>
+
+<style>
+.ticks{columns:2;column-gap:64px;margin:28px 0}
+.ticks .opt{break-inside:avoid;border-top:1.5px solid var(--rule);padding:12px 0;font-size:19px}
+.ticks input:checked+span{text-decoration:line-through;color:var(--mid)}
+@media(max-width:760px){.ticks{columns:1}}
+</style>
+<section class="band" id="prepare"><div class="in">
+ <h2>Before your first visit</h2>
+ <div class="ticks" id="ticks">
+  <label class="opt"><input type="checkbox" id="t1"><span>A list of your medicines and doses, including supplements</span></label>
+  <label class="opt"><input type="checkbox" id="t2"><span>Any allergies</span></label>
+  <label class="opt"><input type="checkbox" id="t3"><span>Recent test results and clinic letters</span></label>
+  <label class="opt"><input type="checkbox" id="t4"><span>Home readings, if you take them</span></label>
+  <label class="opt"><input type="checkbox" id="t5"><span>Past injuries and operations</span></label>
+  <label class="opt"><input type="checkbox" id="t6"><span>The three questions you most want answered</span></label>
+  <label class="opt"><input type="checkbox" id="t7"><span>Comfortable clothes and a sturdy chair nearby</span></label>
+  <label class="opt"><input type="checkbox" id="t8"><span>A quiet, private space if you're joining by video</span></label>
+ </div>
+ <button class="btn dark" type="button" id="t-copy">Copy this list</button><p class="msg" id="t-msg" role="status"></p>
+</div></section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px}
+#book{background:var(--gold)}
+#book .lead{font-size:21px;margin-top:16px;max-width:32ch}
+#bookform{display:grid;gap:22px}
+#bookform .btn{width:100%}
+</style>
+<section class="band" id="book"><div class="in two">
+ <div><h2>Ready to get moving?</h2><p class="lead">Leave your name and email, and choose the service you'd like.</p></div>
+ <form id="bookform">
+  <div><label for="b-name">Your name</label><input id="b-name" autocomplete="name" required></div>
+  <div><label for="b-email">Email</label><input id="b-email" type="email" autocomplete="email" required></div>
+  <div><label for="b-service">Service</label><select id="b-service"><option>Integrative consultation</option><option>The Yoga Prescription</option><option>The Breathing Room</option></select></div>
+  <div class="duo"><div><label for="b-meet">How to meet</label><select id="b-meet"><option>No preference</option><option>Video</option><option>In person</option></select></div>
+  <div><label for="b-time">Best time to contact you</label><select id="b-time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div></div>
+  <p class="small">Please don't include medical details here. We'll send you a secure form.</p>
+  <button class="btn dark">Book a consultation</button><p class="msg" role="status"></p>
+ </form>
+</div></section>
+</main>
+
+<style>
+footer{padding:48px max(5vw,20px) 56px}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 48px}
+footer b{font-weight:600}
+</style>
+<footer><div class="in">
+ <p><span class="brand">The Yoga Physician</span><br>Medicine that moves you</p>
+ <p><b>Not for emergencies. Call your local emergency number if you need urgent help.</b></p>
+ <p class="small">Privacy, terms, consent, complaints and contact pages to be linked here.</p>
+</div></footer>
+
+<script>
+{
+ const care=[
+  ["We review your home readings, medicines and any tests that are due.","You learn gentle postures and slow, comfortable breathing."],
+  ["We review your blood sugar results, medicines and any checks that are due.","You build regular, manageable movement into your day."],
+  ["We talk through your sleep, your mood and anything that may be affecting them.","You learn a short wind-down with easy stretches and slower breathing."],
+  ["We ask about your pain, check for warning signs and discuss treatment options.","You practise supported movements that build strength and confidence."]
+ ];
+ const hi={
+"What we help with":"हम किसमें मदद करते हैं","How it works":"यह कैसे काम करता है","Services":"सेवाएँ","The doctor":"डॉक्टर","Chair yoga":"कुर्सी योग","Articles":"लेख","Breathe":"साँस लें","Good to know":"जानने योग्य बातें","Menu":"मेन्यू","Book":"बुक करें",
+"Medicine that moves you":"इलाज, जो आपको गति दे","Medical care and yoga, in one plan made for you by Dr Juhi Gautam.":"चिकित्सा और योग, एक ही योजना में। डॉ. जूही गौतम इसे आपके लिए बनाती हैं।","Book a consultation":"परामर्श बुक करें",
+"What would you like help with?":"आपको किसमें मदद चाहिए?","Blood pressure":"ब्लड प्रेशर","Type 2 diabetes":"टाइप 2 डायबिटीज़","Stress and sleep":"तनाव और नींद","Back pain":"कमर दर्द","The medicine":"इलाज","The movement":"योग",
+"We review your home readings, medicines and any tests that are due.":"हम घर पर ली गई आपकी रीडिंग, दवाएँ और बाकी जाँचें देखते हैं।","You learn gentle postures and slow, comfortable breathing.":"आप हल्के आसन और धीमी, आरामदायक साँस लेना सीखते हैं।",
+"We review your blood sugar results, medicines and any checks that are due.":"हम आपकी ब्लड शुगर की रिपोर्ट, दवाएँ और बाकी जाँचें देखते हैं।","You build regular, manageable movement into your day.":"आप अपने दिन में नियमित और आसान गतिविधि जोड़ते हैं।",
+"We talk through your sleep, your mood and anything that may be affecting them.":"हम आपकी नींद, मनोदशा और उन पर असर डालने वाली बातों पर चर्चा करते हैं।","You learn a short wind-down with easy stretches and slower breathing.":"आप सोने से पहले के आसान स्ट्रेच और धीमी साँस का छोटा अभ्यास सीखते हैं।",
+"We ask about your pain, check for warning signs and discuss treatment options.":"हम आपके दर्द के बारे में पूछते हैं, खतरे के संकेत जाँचते हैं और इलाज के विकल्प बताते हैं।","You practise supported movements that build strength and confidence.":"आप सहारे के साथ ऐसे अभ्यास करते हैं जो ताकत और भरोसा बढ़ाते हैं।",
+"Examples only. Yoga is used alongside your usual treatment.":"ये केवल उदाहरण हैं। योग आपके नियमित इलाज के साथ किया जाता है।",
+"Tell us your story":"अपनी बात बताएँ","Fill in a secure form about your health, medicines and daily life.":"अपनी सेहत, दवाओं और दिनचर्या के बारे में एक सुरक्षित फ़ॉर्म भरें।","Meet the doctor":"डॉक्टर से मिलें","Talk it through for 45 to 60 minutes, by video or in person.":"वीडियो पर या आमने-सामने, 45 से 60 मिनट बात करें।","Get one clear plan":"एक स्पष्ट योजना पाएँ","Receive your medical advice and yoga practice in writing.":"चिकित्सा सलाह और योग अभ्यास लिखित रूप में पाएँ।","Adjust as you go":"ज़रूरत के अनुसार बदलें","Review what is working and change what isn't.":"देखें कि क्या काम कर रहा है, और जो नहीं कर रहा उसे बदलें।",
+"Choose your way in":"अपनी शुरुआत चुनें","Integrative consultation":"समग्र परामर्श","One-to-one medical review with a personal yoga and lifestyle plan.":"डॉक्टर के साथ अकेले में स्वास्थ्य समीक्षा, और आपके लिए योग व जीवनशैली की योजना।","Fee to be added":"शुल्क जोड़ा जाना है","Book this":"इसे बुक करें","The Yoga Prescription":"द योग प्रिस्क्रिप्शन","An eight-week small group for one health concern, with weekly yoga and medical check-ins.":"एक ही स्वास्थ्य समस्या वाले लोगों का आठ सप्ताह का छोटा समूह, हर सप्ताह योग और डॉक्टर से बातचीत के साथ।","Fee and start date to be added":"शुल्क और शुरू होने की तारीख जोड़ी जानी है","Join a group":"समूह से जुड़ें","The Breathing Room":"द ब्रीदिंग रूम","Live online classes and a video library, with chair-based options.":"लाइव ऑनलाइन कक्षाएँ और वीडियो लाइब्रेरी, कुर्सी पर किए जाने वाले विकल्पों के साथ।","Monthly fee to be added":"मासिक शुल्क जोड़ा जाना है","Join online":"ऑनलाइन जुड़ें",
+"Not sure which one suits you?":"तय नहीं कर पा रहे कि क्या सही रहेगा?","How would you like to start?":"आप कैसे शुरू करना चाहेंगे?","One-to-one, about my own health":"अकेले में, अपनी सेहत के बारे में","In a small group with a shared concern":"समान समस्या वाले छोटे समूह में","Practising online from home":"घर से ऑनलाइन अभ्यास करके","Do you have a new or worsening symptom that no doctor has checked?":"क्या आपको कोई नया या बढ़ता हुआ लक्षण है जिसे किसी डॉक्टर ने नहीं देखा?","No":"नहीं","Yes, or I'm not sure":"हाँ, या पक्का नहीं पता","Choose this":"इसे चुनें",
+"You'll have time to go through your health and leave with a plan of your own.":"आप अपनी सेहत पर आराम से बात कर पाएँगे और अपनी योजना लेकर जाएँगे।","You'll spend eight weeks with a small group, with yoga and medical check-ins each week.":"आप आठ सप्ताह एक छोटे समूह के साथ रहेंगे, हर सप्ताह योग और डॉक्टर से बातचीत के साथ।","You can join live classes or use the video library, including from a chair.":"आप लाइव कक्षाओं से जुड़ सकते हैं या वीडियो देख सकते हैं, कुर्सी पर बैठकर भी।","Start with the doctor, so your symptom is checked before you begin a new practice. If it's severe or sudden, get urgent help instead.":"पहले डॉक्टर से मिलें, ताकि नया अभ्यास शुरू करने से पहले लक्षण की जाँच हो सके। अगर लक्षण गंभीर या अचानक हो, तो तुरंत आपातकालीन मदद लें।",
+"Welcome video, 60 seconds":"स्वागत वीडियो, 60 सेकंड","Video to be added":"वीडियो जोड़ा जाना है","Meet Dr Juhi Gautam":"डॉ. जूही गौतम से मिलें","Registered in the UK and India":"यूके और भारत में पंजीकृत","Yoga training: certificate and school to be added":"योग प्रशिक्षण: प्रमाणपत्र और संस्थान जोड़े जाने हैं","Medical registration: numbers to be added":"चिकित्सा पंजीकरण: नंबर जोड़े जाने हैं",
+"Take one minute now":"अभी एक मिनट निकालें","Breathe in for four seconds and out for six. Follow the circle for six slow breaths.":"चार सेकंड साँस अंदर लें और छह सेकंड बाहर छोड़ें। गोले के साथ छह धीमी साँसें लें।","Start breathing":"शुरू करें","Stop":"रोकें","Ready":"तैयार","Breathe in":"साँस लें","Breathe out":"साँस छोड़ें","Well done":"बहुत अच्छा","Sit comfortably and don't force it. If you feel dizzy or short of breath, stop and breathe normally.":"आराम से बैठें और ज़ोर न लगाएँ। चक्कर आए या साँस फूले, तो रुकें और सामान्य साँस लें।",
+"Five gentle moves in a chair":"कुर्सी पर पाँच हल्के अभ्यास","Move slowly with your breath and repeat each one three to five times.":"साँस के साथ धीरे-धीरे करें और हर अभ्यास तीन से पाँच बार दोहराएँ।","Before you start":"शुरू करने से पहले","Use a sturdy chair without wheels, on a floor that isn't slippery.":"बिना पहियों वाली मज़बूत कुर्सी लें, और फ़र्श फिसलन वाला न हो।","Ask a doctor first if you've had recent surgery, a fracture or a fall, or if you have osteoporosis.":"हाल में ऑपरेशन हुआ हो, हड्डी टूटी हो, आप गिरे हों, या ऑस्टियोपोरोसिस हो, तो पहले डॉक्टर से पूछें।","Stop if you feel pain or dizziness.":"दर्द हो या चक्कर आए तो रुक जाएँ।","Get urgent medical help for chest pain or severe breathlessness.":"सीने में दर्द हो या साँस बहुत फूले, तो तुरंत आपातकालीन मदद लें।",
+"Sit tall":"सीधे बैठें","Place both feet flat. Lengthen your back and let your shoulders relax.":"दोनों पैर ज़मीन पर सपाट रखें। पीठ लंबी करें और कंधे ढीले छोड़ें।","Rest against the chair if you need support.":"सहारा चाहिए तो कुर्सी से टिक जाएँ।","Round and lift":"पीठ गोल करें, छाती उठाएँ","Hands on your knees. Breathe out and gently round your back, then breathe in and lift your chest.":"हाथ घुटनों पर रखें। साँस छोड़ते हुए पीठ हल्की गोल करें, फिर साँस लेते हुए छाती उठाएँ।","Keep it small, and don't drop your head back.":"थोड़ा ही मुड़ें, और सिर पीछे न गिराएँ।","Reach up":"हाथ ऊपर उठाएँ","Breathe in and raise your arms in front of you, then up. Breathe out and lower them.":"साँस लेते हुए हाथ सामने से ऊपर उठाएँ। साँस छोड़ते हुए नीचे लाएँ।","Lift only as high as your shoulders allow.":"उतना ही उठाएँ जितना कंधे आराम से जाएँ।","Side stretch":"बगल में खिंचाव","Hold the seat with one hand. Reach the other arm up and over, then change sides.":"एक हाथ से कुर्सी पकड़ें। दूसरा हाथ ऊपर से दूसरी ओर ले जाएँ, फिर दिशा बदलें।","Keep both hips on the chair.":"दोनों कूल्हे कुर्सी पर टिके रहें।","Straighten one leg":"एक पैर सीधा करें","Lift one foot until the leg is nearly straight. Lower it slowly, then change legs.":"एक पैर उठाएँ, जब तक वह लगभग सीधा न हो जाए। धीरे से नीचे रखें, फिर पैर बदलें।","Hold the seat for balance, and don't lock your knee.":"संतुलन के लिए कुर्सी पकड़ें, और घुटने को पूरा न कसें।",
+"Read, watch, breathe":"पढ़ें, देखें, साँस लें","Can yoga help with blood pressure?":"क्या योग ब्लड प्रेशर में मदद कर सकता है?","Article: what studies show, what they don't, and why your tablets still matter.":"लेख: अध्ययन क्या बताते हैं, क्या नहीं बताते, और आपकी दवाएँ क्यों ज़रूरी हैं।","Five minutes at your desk":"डेस्क पर पाँच मिनट","Video: a short seated practice for your neck, shoulders and breath.":"वीडियो: गर्दन, कंधों और साँस के लिए बैठकर किया जाने वाला छोटा अभ्यास।","Which poses need extra care?":"किन आसनों में ज़्यादा सावधानी चाहिए?","Guide: movements to check with a doctor first, and gentler options to ask about.":"गाइड: किन अभ्यासों से पहले डॉक्टर से पूछें, और कौन से हल्के विकल्प हो सकते हैं।","A calmer hour before bed":"सोने से पहले एक शांत घंटा","Audio: a slow wind-down to follow with the lights low.":"ऑडियो: धीमी रोशनी में करने के लिए मन शांत करने वाला अभ्यास।",
+"Moved by Medicine":"मूव्ड बाय मेडिसिन","One useful health idea and one short practice, every fortnight.":"हर दो सप्ताह में सेहत की एक काम की बात और एक छोटा अभ्यास।","Email for the newsletter":"न्यूज़लेटर के लिए ईमेल","Join the newsletter":"न्यूज़लेटर से जुड़ें",
+"Will I need to stop my medicines?":"क्या मुझे अपनी दवाएँ बंद करनी होंगी?","No. Yoga is used alongside your usual treatment. Please don't stop or change a medicine without speaking to your doctor.":"नहीं। योग आपके नियमित इलाज के साथ किया जाता है। डॉक्टर से बात किए बिना कोई दवा बंद न करें और न बदलें।","Do I need to be flexible?":"क्या शरीर लचीला होना ज़रूरी है?","No. The practice is fitted to your body, and there are chair-based options.":"नहीं। अभ्यास आपके शरीर के अनुसार होता है, और कुर्सी पर किए जाने वाले विकल्प भी हैं।","Can everything be handled online?":"क्या सब कुछ ऑनलाइन हो सकता है?","Not always. Many conversations work well by video, but some problems need an examination or tests in person. We'll tell you if yours does.":"हमेशा नहीं। कई बातें वीडियो पर हो सकती हैं, पर कुछ समस्याओं में सामने जाँच या टेस्ट ज़रूरी होते हैं। आपके लिए ऐसा हो तो हम बताएँगे।",
+"Before your first visit":"पहली मुलाकात से पहले","A list of your medicines and doses, including supplements":"आपकी दवाओं और उनकी मात्रा की सूची, सप्लीमेंट सहित","Any allergies":"कोई एलर्जी","Recent test results and clinic letters":"हाल की जाँच रिपोर्ट और क्लिनिक के पत्र","Home readings, if you take them":"घर पर ली गई रीडिंग, अगर आप लेते हैं","Past injuries and operations":"पुरानी चोटें और ऑपरेशन","The three questions you most want answered":"वे तीन सवाल जिनके जवाब आपको सबसे ज़्यादा चाहिए","Comfortable clothes and a sturdy chair nearby":"आरामदायक कपड़े और पास में एक मज़बूत कुर्सी","A quiet, private space if you're joining by video":"वीडियो से जुड़ रहे हों तो शांत और निजी जगह","Copy this list":"सूची कॉपी करें","Copied.":"कॉपी हो गया।","Couldn't copy here. Select the list and copy it by hand.":"यहाँ कॉपी नहीं हो सका। सूची चुनकर खुद कॉपी करें।",
+"Ready to get moving?":"शुरू करने के लिए तैयार हैं?","Leave your name and email, and choose the service you'd like.":"अपना नाम और ईमेल लिखें, और सेवा चुनें।","Your name":"आपका नाम","Email":"ईमेल","Service":"सेवा","How to meet":"कैसे मिलना है","No preference":"कोई भी","Video":"वीडियो","In person":"आमने-सामने","Best time to contact you":"संपर्क का सही समय","Any time":"कभी भी","Morning":"सुबह","Afternoon":"दोपहर","Evening":"शाम","Please don't include medical details here. We'll send you a secure form.":"यहाँ अपनी सेहत की जानकारी न लिखें। हम आपको एक सुरक्षित फ़ॉर्म भेजेंगे।","Preview only: this form isn't connected yet, so nothing was sent.":"यह केवल प्रीव्यू है: फ़ॉर्म अभी जुड़ा नहीं है, इसलिए कुछ भी भेजा नहीं गया।",
+"Not for emergencies. Call your local emergency number if you need urgent help.":"यह आपातकालीन सेवा नहीं है। तुरंत मदद चाहिए तो अपने स्थानीय आपातकालीन नंबर पर कॉल करें।","Privacy, terms, consent, complaints and contact pages to be linked here.":"गोपनीयता, शर्तें, सहमति, शिकायत और संपर्क पेज यहाँ जोड़े जाएँगे।"
+ };
+ let L='en';
+ const T=x=>L==='hi'&&hi[x]||x,set=(e,x)=>{e.dataset.en=x;e.textContent=T(x)};
+ const $=i=>document.getElementById(i),btns=[...$('picks').children];
+ btns.forEach((b,i)=>b.onclick=()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));set($('med'),care[i][0]);set($('mov'),care[i][1])});
+ document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>{$('b-service').value=a.dataset.s;$('b-service').dispatchEvent(new Event('input',{bubbles:true}))}));
+ $('home').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')$('cast').style.transform=`translate(${7-(e.clientX/innerWidth-.5)*14}px,${9-(e.clientY/innerHeight-.5)*8}px)`});
+ $('menu').addEventListener('click',e=>{if(e.target.closest('a'))$('menu').open=false});
+ const fits=[["Integrative consultation","You'll have time to go through your health and leave with a plan of your own."],["The Yoga Prescription","You'll spend eight weeks with a small group, with yoga and medical check-ins each week."],["The Breathing Room","You can join live classes or use the video library, including from a chair."]];
+ $('find').addEventListener('change',()=>{const y=$('f-yes').checked,f=y?["Integrative consultation","Start with the doctor, so your symptom is checked before you begin a new practice. If it's severe or sudden, get urgent help instead."]:fits[$('find').querySelector('[name=how]:checked').value];$('f-go').dataset.s=f[0];set($('f-name'),f[0]);set($('f-why'),f[1])});
+ let timer=0,t0;
+ const stop=w=>{clearInterval(timer);timer=0;set($('br-word'),w);$('br-num').textContent='';$('br-orb').style.transform='';$('br-orb').style.transitionDuration='1s';set($('br-go'),'Start breathing')};
+ const beat=()=>{const s=Math.floor((Date.now()-t0)/1000);if(s>=60)return stop('Well done');const c=s%10,on=c<4,w=on?'Breathe in':'Breathe out';
+  if($('br-word').dataset.en!==w){set($('br-word'),w);$('br-orb').style.transitionDuration=on?'4s':'6s';$('br-orb').style.transform=on?'scale(.96)':'scale(.5)'}
+  $('br-num').textContent=on?4-c:10-c};
+ $('br-go').onclick=()=>{if(timer)return stop('Ready');t0=Date.now();set($('br-go'),'Stop');timer=setInterval(beat,200);beat()};
+ $('t-copy').onclick=async()=>{const x=T('Before your first visit')+'\n'+[...$('ticks').querySelectorAll('span')].map(e=>'- '+e.textContent).join('\n');try{await navigator.clipboard.writeText(x);set($('t-msg'),'Copied.')}catch{set($('t-msg'),"Couldn't copy here. Select the list and copy it by hand.")}};
+ // Connect these two forms to your booking and newsletter services before launch.
+ for(const id of ['bookform','newsform'])$(id).addEventListener('submit',e=>{e.preventDefault();set($(id).querySelector('.msg'),"Preview only: this form isn't connected yet, so nothing was sent.")});
+ // Chair figures: each limb has a start and an end shape, and moves between them
+ const side='<path d="M66 62V212M66 150H138V212" stroke="#8fc1b8" stroke-width="8"/>',front='<path d="M84 212V72H156V212M84 150H156" stroke="#8fc1b8" stroke-width="8"/>';
+ const leg='M90 138L150 140V204H172',sit='M90 138Q90 108 90 80',still=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const figs=[
+  [side,[[leg],['M90 138Q78 108 96 86',sit],['M96 88L106 116L136 130','M90 82L102 114L136 130']],[106,60],[92,50]],
+  [side,[[leg],['M90 138Q68 104 104 88','M90 138Q108 108 94 80'],['M104 90L126 112L148 130','M94 82L118 110L148 130']],[127,78],[100,50]],
+  [side,[[leg],[sit],['M90 82L104 112L136 128','M90 82L122 56L120 14']],[90,50],[90,50]],
+  [front,[['M110 142L98 166V210M130 142L142 166V210'],['M120 142Q120 110 120 82','M120 142Q120 110 136 86'],['M120 84L98 106L94 134','M136 88L122 54L154 26'],['M120 84L142 106L146 142','M136 88L156 114L150 142']],[120,52],[150,60]],
+  [side,[[leg],[leg,'M90 138L150 140L210 128L215 107'],[sit],['M90 82L82 114L100 142']],[90,50],[90,50]]];
+ const ease='dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;.6;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1"',an=(n,a,b)=>still&&a!==b?`<animate attributeName="${n}" values="${a};${b};${b};${a}" ${ease}/>`:'';
+ document.querySelectorAll('.poses svg').forEach((v,k)=>{const [ch,ls,a,b]=figs[k];
+  v.innerHTML=`<path d="M24 216H226" stroke="#b9cdc8" stroke-width="3"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">${ch}${ls.map(([p,q=p],n)=>`<path d="${q}" stroke="${n===ls.length-1||n===2?'#2b5b60':'#12343b'}" stroke-width="13">${an('d',p,q)}</path>`).join('')}</g><circle cx="${b[0]}" cy="${b[1]}" r="16" fill="#f2b632">${an('cx',a[0],b[0])}${an('cy',a[1],b[1])}</circle>`});
+ // Language: swaps every text on the page and remembers the choice
+ document.querySelectorAll('option').forEach(o=>o.value=o.textContent);
+ for(const i of ['med','mov','f-name','f-why','br-word','br-go'])$(i).dataset.en=$(i).textContent;
+ const nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(w.nextNode()){const n=w.currentNode,x=n.data.trim();if(hi[x]&&!n.parentElement.dataset.en)nodes.push([n,x])}
+ const speak=l=>{L=l;document.documentElement.lang=l;nodes.forEach(([n,x])=>n.data=T(x));document.querySelectorAll('[data-en]').forEach(e=>e.textContent=T(e.dataset.en));$('lang').textContent=l==='hi'?'English':'हिन्दी';$('lang').lang=l==='hi'?'en':'hi'};
+ $('lang').onclick=()=>{speak(L==='hi'?'en':'hi');try{localStorage.setItem('yp-lang',L)}catch{}};
+ try{if(localStorage.getItem('yp-lang')==='hi')speak('hi')}catch{}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
